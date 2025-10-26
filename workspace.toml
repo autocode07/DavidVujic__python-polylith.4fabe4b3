@@ -1,0 +1,9 @@
+[tool.polylith]
+namespace = "polylith"
+git_tag_pattern = "v*"
+
+[tool.polylith.structure]
+theme = "loose"
+
+[tool.polylith.test]
+enabled = false
