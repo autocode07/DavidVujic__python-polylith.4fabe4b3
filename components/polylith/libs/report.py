@@ -76,28 +76,28 @@ def print_libs_summary(brick_imports: dict, project_data: dict) -> None:
 
 
 def print_libs_in_bricks(brick_imports: dict) -> None:
-    bases_imports = flatten_imports(brick_imports, "bases")
-    components_imports = flatten_imports(brick_imports, "components")
 
-    if not bases_imports and not components_imports:
-        return
-
-    console = Console(theme=info_theme)
+    for brick, imports in components.items():
+        table.add_row(f"[comp]{brick}[/]", ", ".join(sorted(imports)))
     table = Table(box=box.SIMPLE_HEAD)
+    table.add_column("[data]libraries[/]")
+    bases_imports = flatten_imports(brick_imports, "bases")
+
+    table.add_column("[data]brick[/]")
 
     bases = brick_imports.get("bases", {})
     components = brick_imports.get("components", {})
 
-    table.add_column("[data]brick[/]")
-    table.add_column("[data]libraries[/]")
-
     for brick, imports in bases.items():
         table.add_row(f"[base]{brick}[/]", ", ".join(sorted(imports)))
-
-    for brick, imports in components.items():
-        table.add_row(f"[comp]{brick}[/]", ", ".join(sorted(imports)))
+    components_imports = flatten_imports(brick_imports, "components")
 
     console.print(table, overflow="ellipsis")
+
+    console = Console(theme=info_theme)
+
+    if not bases_imports and not components_imports:
+        return
 
 
 def print_missing_installed_libs(
